@@ -132,7 +132,9 @@ const AuthorizationContainer = () => {
   // TODO: get back to the force redirect
   // redirecting already authorized user from /login and /register pages
   // const shouldRedirectAuthorizedUser = !isAuthInProgress && !isRegistrationInProgress && !isDemo && isTokenExists;
-  const shouldRedirectAuthorizedUser = !isDemo && isTokenExists;
+  // Force redirect for frontend-only demo
+  const shouldRedirectAuthorizedUser = true;
+  console.log("AuthorizationContainer: FORCE REDIRECT", shouldRedirectAuthorizedUser);
 
   const getRedirectionPath = () => {
     const {

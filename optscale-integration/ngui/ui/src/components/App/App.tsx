@@ -56,9 +56,10 @@ const RouteRender = ({ isTokenRequired, component, layout, context }) => {
   const { token } = useGetToken();
 
   // TODO: create a Page component and wrap each page explicitly with Redirector
-  if (!token && isTokenRequired) {
-    return <LoginNavigation />;
-  }
+  // Force bypass for frontend-only demo
+  // if (!token && isTokenRequired) {
+  //   return <LoginNavigation />;
+  // }
 
   return (
     <ErrorBoundary>
